@@ -23,6 +23,16 @@ body{
     padding: 0 max(15px, calc((100vw - var(--container-size)) / 2));
     box-sizing: border-box;
 }
+.visually-hidden{
+    position: absolute;
+    width: 0px;
+    height: 0px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
 .button{
     background-color: var(--accent-color);
     color: #fff;
@@ -57,7 +67,7 @@ body{
     text-transform: uppercase;
     color:var(--dark-color);
     letter-spacing: 1.6px;
-    transition: 0,3s;
+    transition: 0.3s;
 }
 .header__link::after{
     content: "";
@@ -75,6 +85,9 @@ body{
 .header__link.header__link--active{
     font-weight: 500;
     color: var(--accent-color)
+}
+.nav__toggle{
+    display: none;
 }
 .hero{
     padding-top: 260px;
@@ -176,6 +189,8 @@ body{
 }
 .img{
     padding-bottom: 100px;
+    max-width: 100%;
+    height: auto;
 }
 .img__video{
     position: relative;
@@ -252,10 +267,115 @@ body{
     :root{
         --container-size: 600px;
     }
-     .projects__list {
+    .projects__list {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px 15px;
-        justify-items: center; 
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
     }
+    .header{
+        position: relative;
+    }
+    .header__list{
+        position: absolute;
+        top: -250vh;
+        left: 0;
+        width: 100%;
+        background-color: var(--text-color);
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        transition: top 0.6s;
+    }
+    .nav__toggle{
+        display: block;
+        cursor: pointer;
+        position: relative;
+        width: 30px;
+        height: 16px;
+    }
+    .nav__toggle span{
+        display: block;
+        width: 30px;
+        height: 4px;
+        background-color: var(--dark-color);
+        transition: rotate 0.5s;
+        translate: -50% -50%;
+        top: 100%;
+        left: 50%;
+        position: absolute;
+    }
+    .nav__toggle span:nth-child(2){
+        top: 0;
+    }
+    .nav__toggle span:nth-child(3){
+        top: 50%;
+    }
+    #nav-toggle:checked ~ .header__list{
+        top: 0;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    #nav-toggle:checked ~ .nav__toggle span{
+        rotate: 225deg;
+        top: 50% !important;
+    }
+    #nav-toggle:checked ~ .nav__toggle span:last-child{
+        rotate: -225deg;
+    }
+}
+@media screen and (max-width: 320px) {
+    :root {
+        --container-size: 260px;
+    }
+
+    .header {
+        padding-top: 15px;
+    }
+
+    .header__list {
+        gap: 8px;
+    }
+
+    .header__link {
+        font-size: 14px;
+    }
+    .hero {
+        padding-top: 80px;
+        padding-bottom: 0px;
+        margin-bottom: 0;
+    }
+    .button{
+        margin-bottom: 25px;
+    }
+    .about{
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .hero__title {
+        padding-top: 110px;
+        font-size: 30px;
+    }
+    .projects{
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .projects__list {
+        grid-template-columns: 1fr 1fr;
+    }
+    .how{
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .img{
+        padding-bottom: 50px;
+    }
+    .play-button{
+        width: 70px;
+        height: 70px;
+    }
+    .footer{
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
 }
