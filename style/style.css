@@ -23,14 +23,15 @@ body{
     padding: 0 max(15px, calc((100vw - var(--container-size)) / 2));
     box-sizing: border-box;
 }
-.visually-hidden{
+.visually-hidden {
     position: absolute;
-    width: 0px;
-    height: 0px;
+    width: 1px;
+    height: 1px;
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0,0,0,0);
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
     border: 0;
 }
 .button{
@@ -321,6 +322,22 @@ body{
     }
     #nav-toggle:checked ~ .nav__toggle span:last-child{
         rotate: -225deg;
+    }
+    #nav-toggle:focus-visible ~ .nav__toggle {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 5px;
+    border-radius: 3px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .projects__list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .projects__item {
+        min-width: 0;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 0 12px;
     }
 }
 @media screen and (max-width: 320px) {
