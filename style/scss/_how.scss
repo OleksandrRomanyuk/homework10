@@ -1,0 +1,32 @@
+@use "forward" as vars;
+
+.how {
+    @include vars.section-spacing(90px, vars.$section-padding);
+
+    text-align: center;
+
+    &__title {
+        color: vars.$dark-color;
+        margin: 0 0 50px;
+        font-size: vars.$title-size;
+        font-weight: 500;
+    }
+
+    &__wrap {
+        max-width: 540px;
+        margin: 0 auto;
+    }
+
+    &__desc:last-child {
+        margin: 0;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .how {
+        @include vars.section-spacing(
+            vars.$section-padding,
+            vars.$section-padding
+        );
+    }
+}

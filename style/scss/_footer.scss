@@ -1,0 +1,25 @@
+@use "forward" as vars;
+
+.footer {
+    background-color: vars.$accent-color;
+
+    @include vars.section-spacing(48px, 48px);
+
+    &__title {
+        font-size: 21px;
+        margin: 0;
+        color: vars.$foot-color;
+    }
+
+    &__desc {
+        font-size: 13px;
+        margin: 0;
+        color: vars.$foot-color;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .footer {
+        @include vars.section-spacing(24px, 24px);
+    }
+}

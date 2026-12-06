@@ -170,24 +170,7 @@ body{
     grid-column: 2;
     grid-row: 2;
 }
-.how{
-    padding-top: 90px;
-    padding-bottom: 50px;
-    text-align: center;
-}
-.how__title{
-    color: var(--dark-color);
-    margin: 0 0 50px 0;
-    font-size: 32px;
-    font-weight: 500;
-}
-.how__wrap{
-    max-width: 540px;
-    margin: 0 auto;
-}
-.how__desc:last-child{
-    margin: 0;
-}
+
 .img{
     padding-bottom: 100px;
     max-width: 100%;
@@ -243,21 +226,6 @@ body{
     border-color: transparent transparent transparent #1a1a1a;
     margin-left: 6px;
 }
-.footer{
-    background-color: var(--accent-color);
-    padding-top: 48px ;
-    padding-bottom: 48px ;
-}
-.footer__title{
-    font-size: 21px;
-    margin: 0;
-    color: var(--foot-color);
-}
-.footer__desc{
-    font-size: 13px;
-    margin: 0;
-    color: var(--foot-color);
-}  
 
 @media screen and (max-width: 1200px){
     :root{
@@ -379,10 +347,6 @@ body{
     .projects__list {
         grid-template-columns: 1fr 1fr;
     }
-    .how{
-        padding-top: 50px;
-        padding-bottom: 50px;
-    }
     .img{
         padding-bottom: 50px;
     }
@@ -390,11 +354,6 @@ body{
         width: 70px;
         height: 70px;
     }
-    .footer{
-        padding-top: 24px;
-        padding-bottom: 24px;
-    }
-
 }
 @media (prefers-reduced-motion: reduce) {
     *,
